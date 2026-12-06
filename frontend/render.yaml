@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: campuspulse-frontend
+    runtime: static
+    rootDir: backend/frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://voyage-3-m1r1.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
